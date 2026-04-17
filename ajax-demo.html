@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <script>
+
+        function LoadClick(){
+
+
+
+                let http = new XMLHttpRequest();
+
+
+
+                http.open("GET", "../data/help.txt", true);
+
+
+
+                http.send();
+
+
+
+                http.onreadystatechange = function(){
+
+
+
+                      if(http.readyState==4){
+
+                             document.querySelector("pre").innerHTML = http.responseText;
+
+                      }
+
+
+
+                }
+
+
+
+
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Ajax Demo</h2>
+
+    <button onclick="LoadClick()">Load Help</button>
+
+    <br><br>
+
+    <div>
+
+        <pre>
+
+
+
+        </pre>
+
+    </div>
+
+</body>
+
+</html>
+
+

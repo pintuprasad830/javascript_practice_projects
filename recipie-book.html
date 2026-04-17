@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipie Book</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <link rel="stylesheet" href="../src/styles/recipie-book.css">
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+
+    <script src="../src/scripts/recipie-book.js"></script>
+
+</head>
+
+<body onload="LoadRecipies()">
+
+    <header class="p-3 d-flex flex-row justify-content-between align-items-center">
+
+        <span class="text-danger fw-bold fs-4">The Culinary Editorial</span>
+
+        <nav class="fs-5">
+
+            <span>Home</span>
+
+            <span class="mx-4">Recipies</span>
+
+            <span>About</span>
+
+            <span class="ms-4">Contact</span>
+
+        </nav>
+
+        <div>
+
+           <div class="input-group">
+
+             <span class="bi bi-search input-group-text"></span>
+
+            <input type="text" class="form-control" placeholder="search recipies">
+
+           </div>
+
+        </div>
+
+        <span class="bi bi-person-circle fs-4 text-danger"></span>
+
+    </header>
+
+    <section class="p-5">
+
+        <article class="row border border-2 rounded p-lg-5 bg-light">
+
+            <div class="col ps-3">
+
+                <div class="top-article-title w-75">Elevate Your <span class="text-danger">Everyday</span> Table</div>
+
+                <div class="top-article-subtitle fs-5 mt-4">Discover seasonal ingredients, artisanal techniques, and recipes curated for the modern gastronomist.</div>
+
+                <div class="mt-5 mb-5">
+
+                    <button class="btn btn-danger btn-lg">Explore Recipies</button>
+
+                    <button class="btn btn-warning btn-lg mx-3">Our Story</button>
+
+                </div>
+
+            </div>
+
+            <div class="col ps-5">
+
+                <img class="img-fluid rounded" width="350" src="../public/images/recipe-hero image.png">
+
+            </div>
+
+        </article>
+
+        <main class="mt-4">
+
+            <div class="fs-4 fw-bold text-danger">Featured Recipes</div>
+
+            <div class="mt-4 d-flex overflow-auto flex-wrap" id="featured-container" style="height: 500px;">
+
+
+
+            </div>
+
+        </main>
+
+    </section>
+
+</body>
+
+</html>

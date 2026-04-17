@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <script>
+
+        function VerifyName(){
+
+            var name = document.getElementById("txtName").value;
+
+            var lblError = document.getElementById("lblError");
+
+
+
+            var firstCharCode = name.charCodeAt(0);
+
+
+
+            if(firstCharCode>=65 && firstCharCode<=90){
+
+                lblError.innerHTML = "";
+
+            } else {
+
+                lblError.innerHTML = "Name must start with uppercase letter".fontcolor('red');
+
+            }
+
+
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <dl>
+
+        <dt>User Name</dt>
+
+        <dd><input type="text" onblur="VerifyName()" size="40" id="txtName" placeholder="Name must start with uppercase letter"></dd>
+
+        <dd id="lblError"></dd>
+
+    </dl>
+
+</body>
+
+</html>
+

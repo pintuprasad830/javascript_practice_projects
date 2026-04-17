@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+     <meta charset="UTF-8">
+
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+     <title>Document</title>
+
+     <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+     <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+     <script>
+
+
+
+          var iphone = {
+
+               image: "../public/images/moto edge 60.png",
+
+               title: "Apple iPhone 16 Pro (Green Titanium, 256 GB)",
+
+               rating: {
+
+                    rate:4.8, ratings:30177, reviews:1299
+
+               },
+
+               features:[
+
+                    "128 GB ROM",
+
+                    "16.0 cm (6.3 inch) Super Retina XDR Display",
+
+                    "48MP + 48MP + 12MP | 12MP Front Camera",
+
+                    "A18 Pro Chip, 6 Core Processor Processor",
+
+                    "1 year warranty for phone and 1 year warranty for in Box Accessories."
+
+               ],
+
+               price: 179000
+
+          }
+
+
+
+          function bodyload(){
+
+               document.getElementById("imgProduct").src = iphone.image;
+
+               document.getElementById("lblTitle").innerHTML = iphone.title;
+
+               document.getElementById("lblRatings").innerHTML = `
+
+                  <span class="badge bg-success text-white rounded">${iphone.rating.rate} <span class="bi bi-star-fill"></span> </span>
+
+                  <span class="mx-2 fw-bold text-secondary"> ${iphone.rating.ratings.toLocaleString('en-in')} ratings & ${iphone.rating.reviews.toLocaleString('en-in')} reviews </span>
+
+               `;
+
+               iphone.features.map(function(feature){
+
+                    var li = document.createElement("li");
+
+                    li.innerHTML = feature;
+
+                    li.className = "bi bi-tag-fill my-4";
+
+                    document.getElementById("lstFeatures").appendChild(li);
+
+               })
+
+               document.getElementById("lblPrice").innerHTML = iphone.price.toLocaleString('en-in',{style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigits:0});
+
+          }
+
+     </script>
+
+</head>
+
+<body class="container-fluid p-3" onload="bodyload()">
+
+     <div class="row" style="width:1100px">
+
+          <div class="col-3">
+
+               <img width="100%" id="imgProduct">
+
+          </div>
+
+          <div class="col-7">
+
+               <div id="lblTitle" class="fs-5 text-primary"></div>
+
+               <div id="lblRatings" class="mt-2">
+
+
+
+               </div>
+
+               <ul id="lstFeatures" class="list-unstyled mt-2">
+
+
+
+               </ul>
+
+          </div>
+
+          <div class="col-2">
+
+               <div id="lblPrice" class="fs-1 fw-bold"></div>
+
+          </div>
+
+     </div>
+
+</body>
+
+</html>
+
+

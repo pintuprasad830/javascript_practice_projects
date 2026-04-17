@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <script>
+
+        function Toggle(){
+
+            var checkbox = document.getElementById("toggleAds");
+
+            var dialog = document.querySelector("dialog");
+
+            if(checkbox.checked==true){
+
+                dialog.open = true;
+
+            } else {
+
+                dialog.open = false;
+
+            }
+
+        }
+
+        function CloseClick(){
+
+            document.querySelector("dialog").open = false;
+
+            document.getElementById("toggleAds").checked = false;
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <input type="checkbox" onchange="Toggle()" id="toggleAds"> <label> Show Ads </label>
+
+    <dialog style="width: 200px; height: 200px; border: 1px solid black;">
+
+        <button onclick="CloseClick()"> X </button>
+
+        <h4>Ads</h4>
+
+        <img src="../public/images/women-fashion.jpg" width="100" height="100">
+
+    </dialog>
+
+</body>
+
+</html>
+
+           

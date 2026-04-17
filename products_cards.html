@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+ <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+  
+     <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <script>
+
+
+
+        function LoadProducts(){
+
+
+
+             fetch('https://dummyjson.com/products')
+
+             .then(function(response){
+
+                 return response.json();
+
+             })
+
+             .then(function(data){
+
+                 
+
+                    data.products.map(function(product){
+
+
+
+                            var div = document.createElement("div");
+
+                            div.className = "card m-2 p-2";
+
+                            div.style.width = "200px";
+
+                            div.innerHTML = `
+
+                              <img class="card-img-top" src=${product.images[0]} height="100">
+
+                              <div class="card-header" style="height:100px">
+
+
+                                 ${product.title}
+                                 <div>
+                         <span class="bi bi-star-fill"></span>
+                         <span class="bi bi-star-fill"></span>
+                         <span class="bi bi-star-fill"></span>
+                         </div>
+                              </div>
+
+                              <div class="card-body">
+
+                                 ${product.price}
+
+                                 <button class="bi btn btn-primary">Reviews</button>
+
+                              </div>
+
+                              <div class="card-footer">
+
+                                 <button class="btn btn-warning bi bi-cart4 w-100"> Add to Cart </button>
+
+                              </div>
+
+                            `;
+
+
+
+                            document.querySelector("main").appendChild(div);
+
+
+
+                    })
+
+
+
+             })
+
+
+
+        }
+
+
+
+        function bodyload(){
+
+            LoadProducts();
+
+        }
+
+    </script>
+
+</head>
+
+<body onload="bodyload()">
+
+  <header class="d-flex justify-content-between p-3 bg-light">
+
+     <span class="bi bi-bag fs-4 fw-bold"> Shopping </span>
+
+     <span class="bi bi-cart4 fs-4"></span>
+
+  </header>
+
+  <section class="row mt-5">
+
+      <nav class="col-2 p-4">
+
+         <div class="my-4">
+
+             <label class="form-label fw-bold">Category</label>
+
+             <div>
+
+                <select class="form-select"></select>
+
+             </div>
+
+         </div>
+
+         <div>
+
+            <label class="form-label fw-bold">Rating</label>
+
+            <div>
+
+                <input type="checkbox"> <label>5 <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> </label>
+
+            </div>
+
+            <div>
+
+                <input type="checkbox"> <label>4 <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> <span class="bi bi-star-fill"></span> </label>
+
+            </div>
+
+         </div>
+
+      </nav>
+
+      <main class="col-10 d-flex flex-wrap overflow-auto" style="height: 500px;">
+
+
+
+      </main>
+
+  </section>
+
+</body>
+
+</html>

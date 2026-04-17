@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <script>
+
+        function Search(){
+
+            var searchString = document.getElementById("txtSearch").value;
+
+            var listItems = document.getElementsByTagName("li");
+
+            for(var item of listItems){
+
+                if(item.textContent.toLowerCase().includes(searchString.toLowerCase())){
+
+                    item.style.display="block";
+
+                } else {
+
+                    item.style.display="none";
+
+                }
+
+            }
+
+            
+
+        }
+
+        function SearchClick(){
+
+            Search();
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <fieldset style="width: 400px; box-shadow: 2px 2px 2px black;">
+
+        <legend>
+
+            <input type="text" onkeyup="Search()" size="30" id="txtSearch" placeholder="eg: tutorials, projects, examples">
+
+            <button onclick="SearchClick()">Search</button>
+
+        </legend>
+
+        <ul>
+
+            <li>HTML Projects</li>
+
+            <li>HTML Tutorials</li>
+
+            <li>CSS Projects</li>
+
+            <li>JavaScript Tutorials</li>
+
+            <li>CSS Tutorials</li>
+
+            <li>Javascript Projects</li>
+
+            <li>Javascript Examples</li>
+
+        </ul>
+
+    </fieldset>
+
+</body>
+
+</html>
+
+

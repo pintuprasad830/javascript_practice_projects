@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movies Dashboard</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+
+    <script src="../src/scripts/movies-dash.js"></script>
+
+</head>
+
+<body class="container-fluid" onload="LoadMovies()">
+
+    <div class="w-50 mt-2 border border-1 p-3">
+
+        <h3 class="bi bi-film text-center bg-dark text-white p-2"> Movies Dashboard</h3>
+
+        <div class="mt-3">
+
+            <label class="form-label fw-bold">Add New Movie</label>
+
+            <div>
+
+                <div class="input-group">
+
+                    <input type="text" id="txtMovie" class="form-control" placeholder="New movie name">
+
+                    <button onclick="AddClick()" class="btn btn-dark"> Add </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mt-2">
+
+            
+
+            <div>
+
+                <div class="my-1">
+
+                    <button onclick="SortAsc()" class="btn btn-success bi bi-sort-alpha-down"></button>
+
+                    <button onclick="SortDesc()" class="btn btn-success bi bi-sort-alpha-up mx-2"></button>
+
+                </div>
+
+                <select id="lstMovies" class="form-select" size="3">
+
+
+
+                </select>
+
+                <label id="lblCount" class="form-label fw-bold"></label>
+
+            </div>
+
+        </div>
+
+        <div class="mt-2">
+
+            <button onclick="EditClick()" data-bs-target="#edit" data-bs-toggle="modal" class="btn btn-warning bi bi-pen-fill"> Edit Movie</button>
+
+            <div class="modal fade" id="edit">
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h4>Edit Movie</h4>
+
+                            <button class="btn btn-close" data-bs-dismiss="modal"></button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <input type="text" id="txtEditMovie" class="form-control">
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button onclick="SaveClick()" class="btn btn-success" data-bs-dismiss="modal">Save</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button onclick="DeleteClick()" class="btn btn-danger bi bi-trash-fill mx-2"> Delete Movie</button>
+
+            <button onclick="ClearAll()" class="btn btn-outline-danger bi bi-trash"> Clear All</button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+
+

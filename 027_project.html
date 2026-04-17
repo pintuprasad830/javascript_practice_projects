@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+     <meta charset="UTF-8">
+
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+     <title>Document</title>
+
+     <script>
+
+          var items = ["All", "Electronics", "Fashion", "Footwear"];
+
+          function bodyload(){
+
+               items.map(function(item, index){
+
+                    var li = document.createElement("li");
+
+                    li.innerHTML = `<a href=${`${item}.html`}>${item}</a>`;
+
+                    document.querySelector("ol").appendChild(li);
+
+
+
+                    var option = document.createElement("option");
+
+                    option.text = item;
+
+                    option.value = index;
+
+
+
+                    document.querySelector("select").appendChild(option);
+
+
+
+                    var ul_li = document.createElement("li");
+
+                    ul_li.innerHTML = `<input type="checkbox"> <label>${item}</label>`;
+
+
+
+                    document.querySelector("ul").appendChild(ul_li);
+
+
+
+               })
+
+          }
+
+     </script>
+
+
+
+     <style>
+
+          ul {
+
+               list-style: none;
+
+          }
+
+     </style>
+
+</head>
+
+<body onload="bodyload()">
+
+     <ol>
+
+
+
+     </ol>
+
+     <form>
+
+     <select name="category">
+
+
+
+     </select>
+
+     <button>Submit</button>
+
+     </form>
+
+     <br><br>
+
+     <ul>
+
+
+
+     </ul>
+
+</body>
+
+</html>

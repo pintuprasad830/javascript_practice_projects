@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <script>
+
+        function VerifyEmail(){
+
+            var email = document.getElementById("txtEmail").value;
+
+            var lblError = document.getElementById("lblError");
+
+            if(email.indexOf("@")==-1){
+
+                lblError.innerHTML = "Invalid Email - Please include @".fontcolor('red').fontsize(2);
+
+            } else {
+
+                lblError.innerHTML = "";
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <dl>
+
+        <dt>Your Email</dt>
+
+        <dd><input type="text" onblur="VerifyEmail()" id="txtEmail"></dd>
+
+        <dd id="lblError"></dd>
+
+    </dl>
+
+</body>
+
+</html>

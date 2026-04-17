@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <script>
+
+        function VerifyPassword(){
+
+            var password = document.getElementById("txtPwd").value;
+
+            var lblPwd = document.getElementById("lblPwd");
+
+            var pattern = /^(?=.*[A-Z])\w{4,15}$/;
+
+            var progressBar = document.getElementById("progressBar");
+
+
+
+            if(password.match(pattern)){
+
+                lblPwd.innerHTML = "Strong Password".fontcolor('white').fontsize(2);
+
+                progressBar.style.width="100%";
+
+                progressBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-success';
+
+            } else {
+
+                if(password.length<4){
+
+                    lblPwd.innerHTML = "Poor Password - Min 4 Chars".fontcolor('white').fontsize(2);
+
+                    progressBar.style.width="30%";
+
+                    progressBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-danger';
+
+                } else {
+
+                    lblPwd.innerHTML = "Weak Password - One uppercase letter required".fontcolor('white').fontsize(2);
+
+                    progressBar.style.width="70%";
+
+                    progressBar.className = 'progress-bar progress-bar-striped progress-bar-animated bg-warning';
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+<body class="container-fluid p-4">
+
+    <dl class="w-25">
+
+        <dt>Password</dt>
+
+        <dd>
+
+            <input class="form-control" type="password" onkeyup="VerifyPassword()" id="txtPwd">
+
+        </dd>
+
+        <dd class="progress">
+
+            <div id="progressBar" class="progress-bar progress-bar-animated progress-bar-striped">
+
+                <span id="lblPwd"></span>
+
+            </div>
+
+        </dd>
+
+      
+
+    </dl>
+
+</body>
+
+</html>
+
+   

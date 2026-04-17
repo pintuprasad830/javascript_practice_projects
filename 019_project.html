@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+    <script>
+
+        function VerifyCard(){
+
+            var card = document.getElementById("txtCard").value;
+
+            var imgCard = document.getElementById("imgCard");
+
+            if(card.startsWith("4455")){
+
+                imgCard.src = "../public/images/visa.jpg";
+
+            } else {
+
+                imgCard.src = "../public/images/master.png";
+
+            }
+
+        }
+
+        function VerifyEmail(){
+
+            var email = document.getElementById("txtEmail").value;
+
+            var lblError = document.getElementById("lblError");
+
+            if(email.endsWith("microsoft.com")){
+
+                lblError.innerHTML = "";
+
+            } else {
+
+                lblError.innerHTML = "Invalid Microsoft Account".fontcolor('red').fontsize(2);
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+<body class="container-fluid ps-4">
+
+    <dl class="w-50">
+
+        <dt>Your Card Number</dt>
+
+        <dd>
+
+            <div class="input-group">
+
+                <span class="bi input-group-text bi-card-text"></span>
+
+                <input type="text" id="txtCard" onblur="VerifyCard()" class="form-control">
+
+                <span class="input-group-text"><img id="imgCard" width="60"/></span>
+
+            </div>
+
+        </dd>
+
+        <dt>Your Microsoft Account</dt>
+
+        <dd>
+
+            <input type="text" onblur="VerifyEmail()" id="txtEmail" class="form-control">
+
+        </dd>
+
+        <dd id="lblError"></dd>
+
+    </dl>
+
+</body>
+
+</html>
+
+       

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+
+    <script>
+
+        function bodyload(){
+
+
+
+             let product = {};
+
+
+
+             fetch('../data/db.json')
+
+             .then(function(response){
+
+                return response.json();
+
+             })
+
+             .then(function(data){
+
+                 product = data;
+
+                document.getElementById("imgProduct").src = product.image;
+
+                document.getElementById("lblTitle").innerHTML = product.title;
+
+                document.getElementById("lblPrice").innerHTML = product.price.toLocaleString('en-in',{style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigitis:0});
+
+
+
+                document.getElementById("lblRating").innerHTML = `<span class="badge bg-success text-white rounded">${product.rating.rate} <span class="bi bi-star-fill"></span> </span> <span class="fw-bold text-secondary"> ${product.rating.ratings.toLocaleString()} ratings & ${product.rating.reviews.toLocaleString()} reviews </span>`;
+
+
+
+                product.features.map(function(feature){
+
+                        var li = document.createElement("li");
+
+                        li.className = "bi bi-dot my-3 text-secondary";
+
+                        li.innerHTML = feature;
+
+                        document.getElementById("lstFeatures").appendChild(li);
+
+                })
+
+             })
+
+             .catch(function(error){
+
+                 console.log(error);
+
+             })
+
+             .finally(function(){
+
+                 console.log('Ajax End');
+
+             })
+
+
+
+        }
+
+    </script>
+
+</head>
+
+<body class="container-fluid p-4" onload="bodyload()">
+
+    <div class="row mt-5">
+
+        <div class="col-3">
+
+            <img width="100%" id="imgProduct">
+
+        </div>
+
+        <div class="col-7">
+
+            <div id="lblTitle" class="fs-3"></div>
+
+            <div id="lblRating" class="mt-4"></div>
+
+            <ul id="lstFeatures" class="list-unstyled mt-4">
+
+
+
+            </ul>
+
+        </div>
+
+        <div class="col-2">
+
+            <div id="lblPrice" class="fs-3 fw-bold"></div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+       
